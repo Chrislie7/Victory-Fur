@@ -1,0 +1,22 @@
+{
+  "name": "Gudang Furniture \u2014 Mudah & Jelas",
+  "short_name": "Gudang Mebel",
+  "description": "Sistem stok gudang toko furniture berbasis mobile web untuk lansia.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f5f4",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
