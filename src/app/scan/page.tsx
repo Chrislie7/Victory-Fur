@@ -70,92 +70,107 @@ export default function ScanPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-3xl border-2 border-emerald-300 bg-white p-5">
-        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          Scan Barang Terjual
+    <div className="space-y-6">
+      <div className="border-b border-slate-300 pb-4">
+        <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
+          Catat Barang Terjual
         </h1>
-        <p className="mt-1.5 text-base text-slate-700 sm:text-lg">
-          Langkah 1: Scan atau pilih barang. Langkah 2: Tekan tombol catat terjual.
+        <p className="mt-1 text-base text-slate-600">
+          Scan barcode barang yang laku, lalu tekan tombol simpan penjualan.
         </p>
       </div>
 
       {feedback && (
         <div
-          className={`rounded-2xl border-2 p-4 text-base font-bold sm:text-lg ${
+          role="alert"
+          className={`rounded-2xl border-2 p-4 text-base font-extrabold ${
             feedback.ok
-              ? "border-emerald-600 bg-emerald-50 text-emerald-950"
-              : "border-red-600 bg-red-50 text-red-950"
+              ? "border-emerald-700 bg-emerald-50 text-emerald-950"
+              : "border-red-700 bg-red-50 text-red-950"
           }`}
         >
           {feedback.text}
         </div>
       )}
 
-      <BarcodeScanner
-        onDetectedCode={handleDetectedCode}
-        title="Scan Barcode Barang Terjual"
-        submitLabel="Cari Barang Ini"
-      />
+      {/* Langkah 1: Scanner */}
+      <section className="rounded-2xl border border-slate-300 bg-white p-5 space-y-4">
+        <h2 className="text-lg font-extrabold text-amber-800">
+          Langkah 1 — Pindai Barcode
+        </h2>
+        <BarcodeScanner
+          onDetectedCode={handleDetectedCode}
+          title="Kamera Scan Barang Terjual"
+          submitLabel="Pilih Kode"
+        />
 
-      <div className="rounded-2xl border-2 border-slate-200 bg-white p-5 space-y-3">
-        <label
-          htmlFor="quick-select-item"
-          className="block text-lg font-extrabold text-slate-900"
-        >
-          Pilihan Cepat Barang (Bisa Sentuh Langsung)
-        </label>
-        <select
-          id="quick-select-item"
-          value={selectedCode}
-          onChange={(e) => handleDetectedCode(e.target.value)}
-          className="min-h-[56px] w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base text-slate-900 sm:text-lg"
-        >
-          <option value="">-- Pilih barang furniture --</option>
-          {allItems.map((item) => (
-            <option key={item.id} value={item.sku_or_code}>
-              {item.sku_or_code} — {item.name} (Stok: {item.stock_qty})
-            </option>
-          ))}
-        </select>
-      </div>
+        <div className="pt-2">
+          <label
+            htmlFor="quick-select-item"
+            className="block text-base font-bold text-slate-800"
+          >
+            Pilih dari Daftar Barang (Alternatif Tanpa Scan)
+          </label>
+          <select
+            id="quick-select-item"
+            value={selectedCode}
+            onChange={(e) => handleDetectedCode(e.target.value)}
+            className="mt-2 min-h-[54px] w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900"
+          >
+            <option value="">-- Pilih barang furniture --</option>
+            {allItems.map((item) => (
+              <option key={item.id} value={item.sku_or_code}>
+                {item.sku_or_code} — {item.name} (Stok: {item.stock_qty})
+              </option>
+            ))}
+          </select>
+        </div>
+      </section>
 
+      {/* Langkah 2: Konfirmasi Terjual */}
       {selectedCode && (
-        <div className="rounded-3xl border-2 border-emerald-600 bg-emerald-50 p-5 space-y-4 shadow-sm">
-          <div>
-            <p className="text-sm font-extrabold uppercase tracking-wide text-emerald-800">
-              Barang Terpilih
-            </p>
-            <p className="mt-1 text-2xl font-extrabold text-slate-900">
-              {matchedItem ? matchedItem.name : `Kode: ${selectedCode}`}
-            </p>
-            {matchedItem && (
-              <p className="mt-1 text-base text-slate-700 sm:text-lg">
-                Kode: <strong>{matchedItem.sku_or_code}</strong> • Sisa stok saat
-                ini: <strong>{matchedItem.stock_qty} unit</strong>
+        <section className="rounded-2xl border-2 border-emerald-700 bg-white p-5 space-y-5 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                Langkah 2 — Konfirmasi Penjualan
+              </span>
+              <h2 className="mt-1 text-2xl font-black text-slate-900">
+                {matchedItem ? matchedItem.name : `Kode: ${selectedCode}`}
+              </h2>
+              <p className="mt-1 text-base text-slate-700">
+                Kode: <strong>{selectedCode}</strong>
+                {matchedItem ? ` • Stok tersisa: ${matchedItem.stock_qty} unit` : ""}
               </p>
-            )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedCode("")}
+              className="min-h-[44px] rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-700 hover:bg-slate-100"
+            >
+              Ganti
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="text-lg font-bold text-slate-900">
-              Jumlah Terjual:
+          <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-3">
+            <span className="text-base font-extrabold text-slate-900">
+              Jumlah Terjual
             </span>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-                className="min-h-[52px] min-w-[52px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-extrabold"
+                className="min-h-[48px] min-w-[48px] rounded-xl border border-slate-400 bg-white text-2xl font-black"
               >
                 -
               </button>
-              <span className="min-w-[40px] text-center text-2xl font-extrabold">
+              <span className="min-w-[36px] text-center text-2xl font-black">
                 {qty}
               </span>
               <button
                 type="button"
                 onClick={() => setQty((prev) => prev + 1)}
-                className="min-h-[52px] min-w-[52px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-extrabold"
+                className="min-h-[48px] min-w-[48px] rounded-xl border border-slate-400 bg-white text-2xl font-black"
               >
                 +
               </button>
@@ -166,13 +181,13 @@ export default function ScanPage() {
             type="button"
             disabled={submitting}
             onClick={handleConfirmSold}
-            className="min-h-[64px] w-full rounded-2xl bg-emerald-700 px-6 text-xl font-extrabold text-white hover:bg-emerald-800 disabled:opacity-60"
+            className="min-h-[60px] w-full rounded-xl bg-emerald-700 px-6 text-xl font-black text-white hover:bg-emerald-800 disabled:opacity-60"
           >
             {submitting
               ? "Menyimpan..."
-              : `Catat ${qty} Unit Terjual (Kurangi Stok)`}
+              : `Simpan Terjual (${qty} Unit)`}
           </button>
-        </div>
+        </section>
       )}
     </div>
   );

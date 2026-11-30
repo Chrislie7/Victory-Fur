@@ -51,7 +51,8 @@ export default function LaporanPage() {
       String(m.qty),
       m.receipt_photo_url || "Tidak ada",
     ]);
-    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("
+");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -62,121 +63,125 @@ export default function LaporanPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 space-y-4">
-        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-          Laporan Gudang
-        </h1>
+    <div className="space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-slate-300 pb-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
+            Laporan Mingguan & Bulanan
+          </h1>
+          <p className="mt-1 text-base text-slate-600">
+            Pantau barang masuk, barang terjual, dan foto resi.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setPeriod("weekly")}
-            className={`min-h-[54px] rounded-xl border-2 text-base font-extrabold sm:text-lg ${
+            className={`min-h-[48px] rounded-xl border-2 px-4 text-sm font-extrabold ${
               period === "weekly"
-                ? "border-amber-600 bg-amber-600 text-white"
+                ? "border-amber-700 bg-amber-700 text-white"
                 : "border-slate-300 bg-white text-slate-900"
             }`}
           >
-            Mingguan (7 Hari)
+            7 Hari
           </button>
           <button
             type="button"
             onClick={() => setPeriod("monthly")}
-            className={`min-h-[54px] rounded-xl border-2 text-base font-extrabold sm:text-lg ${
+            className={`min-h-[48px] rounded-xl border-2 px-4 text-sm font-extrabold ${
               period === "monthly"
-                ? "border-amber-600 bg-amber-600 text-white"
+                ? "border-amber-700 bg-amber-700 text-white"
                 : "border-slate-300 bg-white text-slate-900"
             }`}
           >
-            Bulanan (30 Hari)
+            30 Hari
           </button>
         </div>
       </div>
 
       {report && (
         <>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border-2 border-emerald-200 bg-white p-4 text-center">
-              <p className="text-xs font-extrabold text-slate-600 sm:text-sm">
-                BARANG MASUK
-              </p>
-              <p className="mt-1 text-2xl font-extrabold text-emerald-700 sm:text-3xl">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-slate-300 bg-white p-5">
+              <p className="text-sm font-bold text-slate-600">Barang Masuk</p>
+              <p className="mt-1 text-3xl font-black text-emerald-700">
                 +{report.totals.total_in}
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-amber-200 bg-white p-4 text-center">
-              <p className="text-xs font-extrabold text-slate-600 sm:text-sm">
-                TERJUAL
-              </p>
-              <p className="mt-1 text-2xl font-extrabold text-amber-700 sm:text-3xl">
+            <div className="rounded-2xl border border-slate-300 bg-white p-5">
+              <p className="text-sm font-bold text-slate-600">Barang Terjual</p>
+              <p className="mt-1 text-3xl font-black text-amber-700">
                 -{report.totals.total_out}
               </p>
             </div>
-            <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 text-center">
-              <p className="text-xs font-extrabold text-slate-600 sm:text-sm">
-                FOTO RESI
-              </p>
-              <p className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <div className="rounded-2xl border border-slate-300 bg-white p-5">
+              <p className="text-sm font-bold text-slate-600">Foto Resi</p>
+              <p className="mt-1 text-3xl font-black text-slate-900">
                 {report.totals.total_receipts}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={downloadCsv}
-            className="min-h-[54px] w-full rounded-2xl border-2 border-slate-800 bg-white px-5 text-base font-extrabold text-slate-900 hover:bg-slate-50 sm:text-lg"
-          >
-            ⬇️ Unduh Rekap CSV ({period === "weekly" ? "Mingguan" : "Bulanan"})
-          </button>
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={downloadCsv}
+              className="min-h-[48px] rounded-xl border-2 border-slate-800 bg-white px-5 text-sm font-extrabold text-slate-900 hover:bg-slate-50"
+            >
+              Unduh CSV ({period === "weekly" ? "Mingguan" : "Bulanan"})
+            </button>
+          </div>
 
-          <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 space-y-3">
-            <h2 className="text-xl font-extrabold text-slate-900">
+          <section className="rounded-2xl border border-slate-300 bg-white p-5 space-y-3">
+            <h2 className="text-xl font-black text-slate-900">
               Riwayat Transaksi
             </h2>
 
             {report.movements.length === 0 ? (
-              <p className="text-base text-slate-600">
+              <p className="py-3 text-base text-slate-600">
                 Belum ada transaksi pada periode ini.
               </p>
             ) : (
-              <ul className="space-y-3">
+              <div className="divide-y divide-slate-200">
                 {report.movements.map((m) => (
-                  <li
+                  <div
                     key={m.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5"
+                    className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div>
                       <span
-                        className={`rounded-lg px-3 py-1 text-xs font-extrabold sm:text-sm ${
+                        className={`inline-block rounded-lg px-2.5 py-0.5 text-xs font-extrabold ${
                           m.type === "IN"
                             ? "bg-emerald-100 text-emerald-900"
                             : "bg-amber-100 text-amber-900"
                         }`}
                       >
-                        {m.type === "IN" ? "MASUK" : "TERJUAL"} ({m.qty} unit)
+                        {m.type === "IN" ? "MASUK" : "TERJUAL"} • {m.qty} unit
                       </span>
-                      <span className="text-xs text-slate-500 sm:text-sm">
-                        {m.created_at}
-                      </span>
+                      <p className="mt-1 text-lg font-extrabold text-slate-900">
+                        {m.name}{" "}
+                        <span className="text-sm font-semibold text-slate-500">
+                          ({m.sku_or_code})
+                        </span>
+                      </p>
+                      {m.receipt_photo_url && (
+                        <a
+                          href={m.receipt_photo_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-block text-sm font-bold text-blue-700 underline"
+                        >
+                          Lihat Foto Resi
+                        </a>
+                      )}
                     </div>
-                    <p className="text-lg font-bold text-slate-900">
-                      {m.name} ({m.sku_or_code})
-                    </p>
-                    {m.receipt_photo_url && (
-                      <a
-                        href={m.receipt_photo_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-block text-sm font-bold text-blue-700 underline sm:text-base"
-                      >
-                        Lihat Foto Resi
-                      </a>
-                    )}
-                  </li>
+                    <span className="text-sm text-slate-500 sm:text-right">
+                      {m.created_at}
+                    </span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             )}
           </section>
         </>

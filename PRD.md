@@ -1,6 +1,6 @@
-# PRD.md — Sistem Gudang Toko Furniture (v2)
+# PRD.md — Sistem Gudang Toko Furniture (v3)
 
-1. **Scanner Barcode Handal:** Mendukung pembacaan barcode lewat kamera langsung (`BarcodeDetector` + `@zxing/browser` fallback) serta unggah/jepret foto barcode bila diperlukan, lengkap dengan ketik manual dan pilihan cepat.
-2. **Tambah Barang dengan Scan Barcode:** Form tambah barang memiliki tombol/panel **Scan Barcode** yang mengisi kolom **Kode / Barcode Barang** secara otomatis.
-3. **Tata Letak Lebih Lega:** Mengganti lebar sempit `max-w-md` menjadi layout responsif yang lebih lapang (`max-w-2xl` di layar tablet/desktop/HP besar) dengan padding dan tombol besar.
-4. **Operasi Gudang Lengkap:** Scan barang terjual (default), CRUD barang, barang masuk dengan opsi simpan foto resi ke Supabase Storage, notifikasi stok menipis, laporan mingguan & bulanan + CSV, serta PWA.
+1. **Alert / Notifikasi Saat Barcode Terdeteksi:** Muncul banner alert hijau terang bertuliskan kode yang baru terbaca + efek suara/getar halus saat kamera atau foto berhasil mendeteksi barcode.
+2. **Layout Baru Lebih Rapi & Nyaman:** Menggunakan header bersih dengan tab navigasi atas yang mudah dibaca, alur langkah 1-2-3 yang terpisah jelas, dan ruang kosong yang tenang (bukan kotak bertumpuk).
+3. **Scan Barang Terjual & Scan Saat Tambah Barang:** Kedua alur mendukung deteksi kamera langsung (`BarcodeDetector` + `@zxing/browser`), scan dari foto/kamera, pilihan cepat barang, dan ketik manual.
+4. **CRUD Barang + Opsi Foto Resi + Notifikasi + Laporan Mingguan/Bulanan + PWA:** Semua fitur tetap tersedia di Supabase & siap di-deploy ke Netlify.

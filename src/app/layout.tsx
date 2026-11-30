@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import BottomNav from "@/components/BottomNav";
+import TopNav from "@/components/TopNav";
 
 export const metadata: Metadata = {
   title: "Gudang Furniture — Mudah & Jelas",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#d97706",
+  themeColor: "#b45309",
 };
 
 export default function RootLayout({
@@ -27,11 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-stone-100 text-[17px] text-slate-900 antialiased">
-        <main className="mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-6 sm:px-6">
-          {children}
-        </main>
-        <BottomNav />
+      <body className="min-h-screen bg-slate-100 text-[18px] text-slate-900 antialiased">
+        <TopNav />
+        <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6">{children}</main>
         <script
           dangerouslySetInnerHTML={{
             __html: `

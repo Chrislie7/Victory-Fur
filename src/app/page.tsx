@@ -49,74 +49,74 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
-      <header className="rounded-3xl border-2 border-amber-300 bg-white p-6 shadow-sm">
-        <p className="text-base font-bold text-amber-700">Toko Furniture</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
-          Gudang Harian
-        </h1>
-        <p className="mt-2 text-lg text-slate-700">
-          Total jenis barang terdaftar: <strong>{totalItems} barang</strong>
-        </p>
-      </header>
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-300 bg-white p-6 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">
+            Ringkasan Gudang
+          </h1>
+          <p className="mt-1 text-base text-slate-600">
+            Jenis barang terdaftar: <strong className="text-slate-900">{totalItems} item</strong>
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Link
-          href="/scan"
-          className="flex min-h-[72px] items-center justify-center rounded-2xl bg-emerald-700 px-6 text-xl font-extrabold text-white shadow hover:bg-emerald-800"
-        >
-          📷 Scan Barang Terjual
-        </Link>
-        <Link
-          href="/barang"
-          className="flex min-h-[72px] items-center justify-center rounded-2xl border-2 border-slate-800 bg-white px-6 text-xl font-bold text-slate-900 hover:bg-slate-50"
-        >
-          🛋️ Stok & Tambah Barang
-        </Link>
-      </div>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/scan"
+            className="flex min-h-[54px] items-center justify-center rounded-xl bg-emerald-700 px-5 text-base font-extrabold text-white hover:bg-emerald-800"
+          >
+            Scan Barang Terjual
+          </Link>
+          <Link
+            href="/barang"
+            className="flex min-h-[54px] items-center justify-center rounded-xl border-2 border-slate-800 bg-white px-5 text-base font-extrabold text-slate-900 hover:bg-slate-50"
+          >
+            Kelola Barang
+          </Link>
+        </div>
+      </section>
 
-      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold text-slate-900">
-            Notifikasi{" "}
+      <section className="rounded-2xl border border-slate-300 bg-white p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-xl font-black text-slate-900 sm:text-2xl">
+              Notifikasi & Pengingat
+            </h2>
             {unreadCount > 0 && (
-              <span className="ml-2 inline-block rounded-full bg-red-600 px-3.5 py-1 text-sm font-extrabold text-white">
+              <span className="rounded-full bg-red-600 px-3 py-1 text-xs font-extrabold text-white">
                 {unreadCount} baru
               </span>
             )}
-          </h2>
+          </div>
+
           {unreadCount > 0 && (
             <button
               type="button"
               onClick={markAllRead}
-              className="min-h-[48px] rounded-xl bg-slate-200 px-4 text-base font-bold text-slate-900 hover:bg-slate-300"
+              className="min-h-[46px] rounded-xl bg-slate-200 px-4 text-sm font-extrabold text-slate-900 hover:bg-slate-300"
             >
-              Tandai Dibaca
+              Tandai Semua Dibaca
             </button>
           )}
         </div>
 
         {notifications.length === 0 ? (
-          <p className="rounded-2xl bg-slate-50 p-4 text-base text-slate-600">
-            Belum ada notifikasi saat ini.
+          <p className="py-4 text-base text-slate-600">
+            Tidak ada notifikasi saat ini.
           </p>
         ) : (
-          <ul className="space-y-3">
+          <div className="divide-y divide-slate-200">
             {notifications.map((n) => (
-              <li
+              <div
                 key={n.id}
-                className={`rounded-2xl border-2 p-4 ${
-                  !n.is_read
-                    ? "border-amber-400 bg-amber-50"
-                    : "border-slate-200 bg-slate-50"
-                }`}
+                className={`py-4 ${!n.is_read ? "bg-amber-50/60 px-3 rounded-xl" : ""}`}
               >
                 <p className="text-lg font-extrabold text-slate-900">
                   {n.title}
                 </p>
                 <p className="mt-1 text-base text-slate-700">{n.message}</p>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </section>
     </div>
