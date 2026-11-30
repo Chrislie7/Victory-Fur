@@ -51,8 +51,7 @@ export default function LaporanPage() {
       String(m.qty),
       m.receipt_photo_url || "Tidak ada",
     ]);
-    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("
-");
+    const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
