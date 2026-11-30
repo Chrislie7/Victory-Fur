@@ -70,19 +70,19 @@ export default function ScanPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border-2 border-emerald-300 bg-white p-4">
-        <h1 className="text-2xl font-extrabold text-slate-900">
+    <div className="space-y-5">
+      <div className="rounded-3xl border-2 border-emerald-300 bg-white p-5">
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
           Scan Barang Terjual
         </h1>
-        <p className="mt-1 text-base text-slate-700">
-          Langkah 1: Scan atau pilih barang. Langkah 2: Tekan tombol terjual.
+        <p className="mt-1.5 text-base text-slate-700 sm:text-lg">
+          Langkah 1: Scan atau pilih barang. Langkah 2: Tekan tombol catat terjual.
         </p>
       </div>
 
       {feedback && (
         <div
-          className={`rounded-2xl border-2 p-4 text-base font-bold ${
+          className={`rounded-2xl border-2 p-4 text-base font-bold sm:text-lg ${
             feedback.ok
               ? "border-emerald-600 bg-emerald-50 text-emerald-950"
               : "border-red-600 bg-red-50 text-red-950"
@@ -92,12 +92,16 @@ export default function ScanPage() {
         </div>
       )}
 
-      <BarcodeScanner onDetectedCode={handleDetectedCode} />
+      <BarcodeScanner
+        onDetectedCode={handleDetectedCode}
+        title="Scan Barcode Barang Terjual"
+        submitLabel="Cari Barang Ini"
+      />
 
-      <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-2.5">
+      <div className="rounded-2xl border-2 border-slate-200 bg-white p-5 space-y-3">
         <label
           htmlFor="quick-select-item"
-          className="block text-base font-bold text-slate-900"
+          className="block text-lg font-extrabold text-slate-900"
         >
           Pilihan Cepat Barang (Bisa Sentuh Langsung)
         </label>
@@ -105,7 +109,7 @@ export default function ScanPage() {
           id="quick-select-item"
           value={selectedCode}
           onChange={(e) => handleDetectedCode(e.target.value)}
-          className="min-h-[52px] w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-base text-slate-900"
+          className="min-h-[56px] w-full rounded-xl border-2 border-slate-300 bg-white px-4 text-base text-slate-900 sm:text-lg"
         >
           <option value="">-- Pilih barang furniture --</option>
           {allItems.map((item) => (
@@ -117,41 +121,41 @@ export default function ScanPage() {
       </div>
 
       {selectedCode && (
-        <div className="rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-4 space-y-4">
+        <div className="rounded-3xl border-2 border-emerald-600 bg-emerald-50 p-5 space-y-4 shadow-sm">
           <div>
-            <p className="text-sm font-bold uppercase text-emerald-800">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-emerald-800">
               Barang Terpilih
             </p>
-            <p className="text-xl font-extrabold text-slate-900">
+            <p className="mt-1 text-2xl font-extrabold text-slate-900">
               {matchedItem ? matchedItem.name : `Kode: ${selectedCode}`}
             </p>
             {matchedItem && (
-              <p className="mt-1 text-base text-slate-700">
+              <p className="mt-1 text-base text-slate-700 sm:text-lg">
                 Kode: <strong>{matchedItem.sku_or_code}</strong> • Sisa stok saat
                 ini: <strong>{matchedItem.stock_qty} unit</strong>
               </p>
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-base font-bold text-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <span className="text-lg font-bold text-slate-900">
               Jumlah Terjual:
             </span>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-                className="min-h-[48px] min-w-[48px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-bold"
+                className="min-h-[52px] min-w-[52px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-extrabold"
               >
                 -
               </button>
-              <span className="min-w-[36px] text-center text-2xl font-extrabold">
+              <span className="min-w-[40px] text-center text-2xl font-extrabold">
                 {qty}
               </span>
               <button
                 type="button"
                 onClick={() => setQty((prev) => prev + 1)}
-                className="min-h-[48px] min-w-[48px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-bold"
+                className="min-h-[52px] min-w-[52px] rounded-xl border-2 border-slate-400 bg-white text-2xl font-extrabold"
               >
                 +
               </button>
@@ -162,7 +166,7 @@ export default function ScanPage() {
             type="button"
             disabled={submitting}
             onClick={handleConfirmSold}
-            className="min-h-[60px] w-full rounded-2xl bg-emerald-700 px-5 text-xl font-extrabold text-white hover:bg-emerald-800 disabled:opacity-60"
+            className="min-h-[64px] w-full rounded-2xl bg-emerald-700 px-6 text-xl font-extrabold text-white hover:bg-emerald-800 disabled:opacity-60"
           >
             {submitting
               ? "Menyimpan..."

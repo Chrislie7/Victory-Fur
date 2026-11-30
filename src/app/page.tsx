@@ -48,38 +48,38 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-5">
-      <header className="rounded-2xl border-2 border-amber-300 bg-white p-5">
-        <p className="text-base font-semibold text-amber-700">Toko Furniture</p>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+    <div className="space-y-6">
+      <header className="rounded-3xl border-2 border-amber-300 bg-white p-6 shadow-sm">
+        <p className="text-base font-bold text-amber-700">Toko Furniture</p>
+        <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
           Gudang Harian
         </h1>
-        <p className="mt-2 text-base text-slate-700">
+        <p className="mt-2 text-lg text-slate-700">
           Total jenis barang terdaftar: <strong>{totalItems} barang</strong>
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Link
           href="/scan"
-          className="flex min-h-[68px] items-center justify-center rounded-2xl bg-emerald-700 px-5 text-xl font-extrabold text-white shadow hover:bg-emerald-800"
+          className="flex min-h-[72px] items-center justify-center rounded-2xl bg-emerald-700 px-6 text-xl font-extrabold text-white shadow hover:bg-emerald-800"
         >
           📷 Scan Barang Terjual
         </Link>
         <Link
           href="/barang"
-          className="flex min-h-[60px] items-center justify-center rounded-2xl border-2 border-slate-800 bg-white px-5 text-lg font-bold text-slate-900 hover:bg-slate-50"
+          className="flex min-h-[72px] items-center justify-center rounded-2xl border-2 border-slate-800 bg-white px-6 text-xl font-bold text-slate-900 hover:bg-slate-50"
         >
-          🛋️ Lihat Stok & Barang Masuk
+          🛋️ Stok & Tambah Barang
         </Link>
       </div>
 
-      <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xl font-bold text-slate-900">
+      <section className="rounded-3xl border-2 border-slate-200 bg-white p-5 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-bold text-slate-900">
             Notifikasi{" "}
             {unreadCount > 0 && (
-              <span className="ml-1 inline-block rounded-full bg-red-600 px-3 py-0.5 text-sm font-bold text-white">
+              <span className="ml-2 inline-block rounded-full bg-red-600 px-3.5 py-1 text-sm font-extrabold text-white">
                 {unreadCount} baru
               </span>
             )}
@@ -88,7 +88,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={markAllRead}
-              className="min-h-[44px] rounded-xl bg-slate-200 px-3 text-sm font-bold text-slate-900 hover:bg-slate-300"
+              className="min-h-[48px] rounded-xl bg-slate-200 px-4 text-base font-bold text-slate-900 hover:bg-slate-300"
             >
               Tandai Dibaca
             </button>
@@ -96,21 +96,23 @@ export default function HomePage() {
         </div>
 
         {notifications.length === 0 ? (
-          <p className="rounded-xl bg-slate-50 p-4 text-base text-slate-600">
+          <p className="rounded-2xl bg-slate-50 p-4 text-base text-slate-600">
             Belum ada notifikasi saat ini.
           </p>
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="space-y-3">
             {notifications.map((n) => (
               <li
                 key={n.id}
-                className={`rounded-xl border-2 p-3.5 ${
+                className={`rounded-2xl border-2 p-4 ${
                   !n.is_read
                     ? "border-amber-400 bg-amber-50"
                     : "border-slate-200 bg-slate-50"
                 }`}
               >
-                <p className="text-base font-bold text-slate-900">{n.title}</p>
+                <p className="text-lg font-extrabold text-slate-900">
+                  {n.title}
+                </p>
                 <p className="mt-1 text-base text-slate-700">{n.message}</p>
               </li>
             ))}

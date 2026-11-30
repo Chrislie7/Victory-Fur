@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import BarcodeScanner from "@/components/BarcodeScanner";
 
 interface FurnitureItem {
   id: number;
@@ -16,6 +17,7 @@ export default function BarangPage() {
   const [items, setItems] = useState<FurnitureItem[]>([]);
   const [search, setSearch] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showAddScanner, setShowAddScanner] = useState(false);
 
   const [sku, setSku] = useState("");
   const [name, setName] = useState("");
@@ -46,6 +48,12 @@ export default function BarangPage() {
     loadItems(search);
   }, [search]);
 
+  const handleScannedForNewItem = useCallback((code: string) => {
+    setSku(code);
+    setShowAddScanner(false);
+    setMessage(`Kode barcode "${code}" berhasil dipindai untuk barang baru.`);
+  }, []);
+
   async function handleCreateItem(e: React.FormEvent) {
     e.preventDefault();
     const res = await fetch("/api/items", {
@@ -71,6 +79,7 @@ export default function BarangPage() {
     setStockQty(1);
     setUnitPrice(0);
     setShowAddForm(false);
+    setShowAddScanner(false);
     loadItems(search);
   }
 
@@ -142,16 +151,19 @@ export default function BarangPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-3">
-        <h1 className="text-2xl font-extrabold text-slate-900">
+    <div className="space-y-5">
+      <div className="rounded-3xl border-2 border-slate-200 bg-white p-5 space-y-4">
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
           Stok & Barang Furniture
         </h1>
 
         <button
           type="button"
-          onClick={() => setShowAddForm((v) => !v)}
-          className="min-h-[54px] w-full rounded-xl bg-amber-600 px-4 text-lg font-bold text-white hover:bg-amber-700"
+          onClick={() => {
+            setShowAddForm((v) => !v);
+            setShowAddScanner(false);
+          }}
+          className="min-h-[58px] w-full rounded-2xl bg-amber-600 px-5 text-lg font-extrabold text-white hover:bg-amber-700"
         >
           {showAddForm ? "Tutup Form Tambah Barang" : "+ Tambah Barang Baru"}
         </button>
@@ -161,7 +173,7 @@ export default function BarangPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari nama sofa, meja, lemari, atau kode..."
-          className="min-h-[50px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900"
+          className="min-h-[54px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
         />
       </div>
 
@@ -174,11 +186,34 @@ export default function BarangPage() {
       {showAddForm && (
         <form
           onSubmit={handleCreateItem}
-          className="rounded-2xl border-2 border-amber-500 bg-white p-4 space-y-3"
+          className="rounded-3xl border-2 border-amber-500 bg-white p-5 space-y-4 shadow-sm"
         >
-          <h2 className="text-xl font-bold text-slate-900">Tambah Barang Baru</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Tambah Barang Baru
+            </h2>
+            <button
+              type="button"
+              onClick={() => setShowAddScanner((prev) => !prev)}
+              className="min-h-[48px] rounded-xl bg-emerald-700 px-4 text-base font-extrabold text-white hover:bg-emerald-800"
+            >
+              {showAddScanner ? "Tutup Scanner" : "📷 Scan Barcode Kode"}
+            </button>
+          </div>
+
+          {showAddScanner && (
+            <div className="rounded-2xl border-2 border-emerald-500 bg-emerald-50/50 p-4">
+              <BarcodeScanner
+                onDetectedCode={handleScannedForNewItem}
+                title="Scan Barcode untuk Isi Kode Barang"
+                helperText="Arahkan kamera ke barcode barang baru atau pilih foto barcode."
+                submitLabel="Pakai Kode Ini"
+              />
+            </div>
+          )}
+
           <div>
-            <label className="block text-sm font-bold">
+            <label className="block text-base font-bold text-slate-900">
               Kode / Barcode Barang
             </label>
             <input
@@ -186,45 +221,54 @@ export default function BarangPage() {
               type="text"
               value={sku}
               onChange={(e) => setSku(e.target.value)}
-              placeholder="Contoh: FRN-005"
-              className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+              placeholder="Scan barcode di atas atau ketik (mis. FRN-005)"
+              className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
             />
           </div>
+
           <div>
-            <label className="block text-sm font-bold">Nama Furniture</label>
+            <label className="block text-base font-bold text-slate-900">
+              Nama Furniture
+            </label>
             <input
               required
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Meja Tamu Kayu Minimalis"
-              className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+              className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-bold">Kategori</label>
+              <label className="block text-base font-bold text-slate-900">
+                Kategori
+              </label>
               <input
                 type="text"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
               />
             </div>
             <div>
-              <label className="block text-sm font-bold">Stok Awal</label>
+              <label className="block text-base font-bold text-slate-900">
+                Stok Awal
+              </label>
               <input
                 type="number"
                 min={0}
                 value={stockQty}
                 onChange={(e) => setStockQty(Number(e.target.value))}
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-bold">
+              <label className="block text-base font-bold text-slate-900">
                 Batas Stok Menipis
               </label>
               <input
@@ -232,23 +276,26 @@ export default function BarangPage() {
                 min={0}
                 value={minAlert}
                 onChange={(e) => setMinAlert(Number(e.target.value))}
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
               />
             </div>
             <div>
-              <label className="block text-sm font-bold">Harga Satuan (Rp)</label>
+              <label className="block text-base font-bold text-slate-900">
+                Harga Satuan (Rp)
+              </label>
               <input
                 type="number"
                 min={0}
                 value={unitPrice}
                 onChange={(e) => setUnitPrice(Number(e.target.value))}
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base text-slate-900 sm:text-lg"
               />
             </div>
           </div>
+
           <button
             type="submit"
-            className="min-h-[54px] w-full rounded-xl bg-emerald-700 px-4 text-lg font-bold text-white hover:bg-emerald-800"
+            className="min-h-[58px] w-full rounded-2xl bg-emerald-700 px-5 text-lg font-extrabold text-white hover:bg-emerald-800"
           >
             Simpan Barang
           </button>
@@ -258,14 +305,14 @@ export default function BarangPage() {
       {incomingTarget && (
         <form
           onSubmit={handleIncomingSubmit}
-          className="rounded-2xl border-2 border-emerald-600 bg-white p-4 space-y-4 shadow-md"
+          className="rounded-3xl border-2 border-emerald-600 bg-white p-5 space-y-4 shadow-md"
         >
-          <h2 className="text-xl font-extrabold text-slate-900">
+          <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
             Barang Masuk: {incomingTarget.name}
           </h2>
 
           <div>
-            <label className="block text-base font-bold">
+            <label className="block text-base font-bold text-slate-900">
               Jumlah Barang Masuk (Unit)
             </label>
             <input
@@ -275,19 +322,19 @@ export default function BarangPage() {
               onChange={(e) =>
                 setIncomingQty(Math.max(1, Number(e.target.value)))
               }
-              className="mt-1 min-h-[50px] w-full rounded-xl border-2 border-slate-300 px-4 text-lg font-bold"
+              className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-lg font-bold"
             />
           </div>
 
-          <div className="rounded-xl border-2 border-slate-200 bg-slate-50 p-3.5 space-y-3">
+          <div className="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 space-y-3">
             <p className="text-base font-bold text-slate-900">
               Apakah ingin menyimpan foto resi barang masuk?
             </p>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setSaveReceipt(true)}
-                className={`min-h-[48px] rounded-xl border-2 px-3 text-sm font-bold ${
+                className={`min-h-[52px] rounded-xl border-2 px-4 text-base font-bold ${
                   saveReceipt
                     ? "border-emerald-700 bg-emerald-700 text-white"
                     : "border-slate-300 bg-white text-slate-900"
@@ -301,7 +348,7 @@ export default function BarangPage() {
                   setSaveReceipt(false);
                   setReceiptFile(null);
                 }}
-                className={`min-h-[48px] rounded-xl border-2 px-3 text-sm font-bold ${
+                className={`min-h-[52px] rounded-xl border-2 px-4 text-base font-bold ${
                   !saveReceipt
                     ? "border-slate-800 bg-slate-800 text-white"
                     : "border-slate-300 bg-white text-slate-900"
@@ -327,17 +374,17 @@ export default function BarangPage() {
             )}
           </div>
 
-          <div className="flex gap-2.5">
+          <div className="flex gap-3">
             <button
               type="button"
               onClick={() => setIncomingTarget(null)}
-              className="min-h-[52px] flex-1 rounded-xl border-2 border-slate-300 bg-white text-base font-bold text-slate-800"
+              className="min-h-[54px] flex-1 rounded-xl border-2 border-slate-300 bg-white text-base font-bold text-slate-800"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="min-h-[52px] flex-1 rounded-xl bg-emerald-700 text-base font-bold text-white hover:bg-emerald-800"
+              className="min-h-[54px] flex-1 rounded-xl bg-emerald-700 text-base font-extrabold text-white hover:bg-emerald-800"
             >
               Simpan Stok Masuk
             </button>
@@ -348,23 +395,23 @@ export default function BarangPage() {
       {editingItem && (
         <form
           onSubmit={handleSaveEdit}
-          className="rounded-2xl border-2 border-blue-600 bg-white p-4 space-y-3"
+          className="rounded-3xl border-2 border-blue-600 bg-white p-5 space-y-4"
         >
-          <h2 className="text-xl font-bold text-slate-900">Edit Barang</h2>
+          <h2 className="text-xl font-extrabold text-slate-900">Edit Barang</h2>
           <div>
-            <label className="block text-sm font-bold">Nama Furniture</label>
+            <label className="block text-base font-bold">Nama Furniture</label>
             <input
               type="text"
               value={editingItem.name}
               onChange={(e) =>
                 setEditingItem({ ...editingItem, name: e.target.value })
               }
-              className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+              className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-bold">Stok Saat Ini</label>
+              <label className="block text-base font-bold">Stok Saat Ini</label>
               <input
                 type="number"
                 min={0}
@@ -375,11 +422,11 @@ export default function BarangPage() {
                     stock_qty: Math.max(0, Number(e.target.value)),
                   })
                 }
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base"
               />
             </div>
             <div>
-              <label className="block text-sm font-bold">Batas Menipis</label>
+              <label className="block text-base font-bold">Batas Menipis</label>
               <input
                 type="number"
                 min={0}
@@ -390,21 +437,21 @@ export default function BarangPage() {
                     min_stock_alert: Math.max(0, Number(e.target.value)),
                   })
                 }
-                className="mt-1 min-h-[48px] w-full rounded-xl border-2 border-slate-300 px-3 text-base"
+                className="mt-1.5 min-h-[52px] w-full rounded-xl border-2 border-slate-300 px-4 text-base"
               />
             </div>
           </div>
-          <div className="flex gap-2.5">
+          <div className="flex gap-3">
             <button
               type="button"
               onClick={() => setEditingItem(null)}
-              className="min-h-[50px] flex-1 rounded-xl border-2 border-slate-300 font-bold"
+              className="min-h-[52px] flex-1 rounded-xl border-2 border-slate-300 font-bold"
             >
               Batal
             </button>
             <button
               type="submit"
-              className="min-h-[50px] flex-1 rounded-xl bg-blue-700 font-bold text-white"
+              className="min-h-[52px] flex-1 rounded-xl bg-blue-700 font-bold text-white"
             >
               Simpan Perubahan
             </button>
@@ -412,37 +459,35 @@ export default function BarangPage() {
         </form>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-4">
         {items.map((item) => {
           const isLow = item.stock_qty <= item.min_stock_alert;
           return (
             <article
               key={item.id}
-              className="rounded-2xl border-2 border-slate-200 bg-white p-4 space-y-3"
+              className="rounded-2xl border-2 border-slate-200 bg-white p-5 space-y-4 shadow-sm"
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-block rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                  <span className="inline-block rounded-lg bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
                     {item.sku_or_code} • {item.category}
                   </span>
-                  <h3 className="mt-1 text-lg font-extrabold text-slate-900">
+                  <h3 className="mt-1.5 text-xl font-extrabold text-slate-900">
                     {item.name}
                   </h3>
                 </div>
-                <div className="text-right">
-                  <span
-                    className={`inline-block rounded-xl px-3 py-1 text-base font-extrabold ${
-                      isLow
-                        ? "bg-red-100 text-red-800"
-                        : "bg-emerald-100 text-emerald-900"
-                    }`}
-                  >
-                    Stok: {item.stock_qty}
-                  </span>
-                </div>
+                <span
+                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-base font-extrabold ${
+                    isLow
+                      ? "bg-red-100 text-red-800"
+                      : "bg-emerald-100 text-emerald-900"
+                  }`}
+                >
+                  Stok: {item.stock_qty}
+                </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -451,21 +496,21 @@ export default function BarangPage() {
                     setSaveReceipt(false);
                     setReceiptFile(null);
                   }}
-                  className="min-h-[48px] rounded-xl bg-emerald-700 px-2 text-sm font-bold text-white hover:bg-emerald-800"
+                  className="min-h-[50px] rounded-xl bg-emerald-700 px-3 text-base font-bold text-white hover:bg-emerald-800"
                 >
                   + Masuk
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingItem(item)}
-                  className="min-h-[48px] rounded-xl border-2 border-slate-300 bg-slate-50 px-2 text-sm font-bold text-slate-900 hover:bg-slate-100"
+                  className="min-h-[50px] rounded-xl border-2 border-slate-300 bg-slate-50 px-3 text-base font-bold text-slate-900 hover:bg-slate-100"
                 >
                   Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDeleteItem(item)}
-                  className="min-h-[48px] rounded-xl border-2 border-red-200 bg-red-50 px-2 text-sm font-bold text-red-800 hover:bg-red-100"
+                  className="min-h-[50px] rounded-xl border-2 border-red-200 bg-red-50 px-3 text-base font-bold text-red-800 hover:bg-red-100"
                 >
                   Hapus
                 </button>

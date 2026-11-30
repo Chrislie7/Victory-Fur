@@ -16,9 +16,9 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Menu Utama"
-      className="fixed bottom-0 left-0 right-0 z-30 border-t-2 border-slate-300 bg-white shadow-lg"
+      className="fixed bottom-0 left-0 right-0 z-30 border-t-2 border-slate-300 bg-white shadow-xl"
     >
-      <div className="mx-auto grid max-w-md grid-cols-4 gap-1 p-1.5">
+      <div className="mx-auto grid max-w-2xl grid-cols-4 gap-2 px-3 py-2">
         {menus.map((menu) => {
           const active =
             menu.href === "/" ? pathname === "/" : pathname.startsWith(menu.href);
@@ -27,16 +27,16 @@ export default function BottomNav() {
             <Link
               key={menu.href}
               href={menu.href}
-              className={`flex min-h-[60px] flex-col items-center justify-center rounded-xl text-center transition ${
+              className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl text-center transition ${
                 active
-                  ? "bg-amber-600 font-bold text-white"
-                  : "bg-slate-50 font-semibold text-slate-800 hover:bg-slate-100"
+                  ? "bg-amber-600 font-extrabold text-white shadow-sm"
+                  : "bg-slate-100 font-bold text-slate-900 hover:bg-slate-200"
               }`}
             >
-              <span className="text-xl leading-none" aria-hidden="true">
+              <span className="text-2xl leading-none" aria-hidden="true">
                 {menu.icon}
               </span>
-              <span className="mt-1 text-sm leading-tight">{menu.label}</span>
+              <span className="mt-1 text-base leading-tight">{menu.label}</span>
             </Link>
           );
         })}

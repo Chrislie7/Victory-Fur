@@ -1,15 +1,9 @@
-# AGENTS.md — Panduan Pengembangan Sistem Gudang Toko Furniture
+# AGENTS.md — Panduan Pengembangan Sistem Gudang Toko Furniture (v2)
 
 ## Ringkasan Proyek
-Aplikasi web berbasis **mobile-first** dan **PWA** untuk pengelolaan stok gudang toko furniture, menggunakan **Next.js**, **Supabase (PostgreSQL + Storage)**, dan siap di-deploy ke **Netlify**. Pengguna utama adalah **lansia**, sehingga kesederhanaan, keterbacaan, dan pencegahan salah tekan adalah prioritas utama.
+Aplikasi web **mobile-first** dan **PWA** untuk pengelolaan stok gudang toko furniture (Next.js + Supabase + Netlify), dirancang nyaman dibaca dan disentuh oleh **lansia** dengan lebar layar yang lebih lega (`max-w-2xl` / responsif) tanpa terasa sempit.
 
-## Prinsip Desain Ramah Lansia (Wajib Diikuti)
-- **Tata letak mobile-first:** Satu kolom utama, ruang kosong yang lega, navigasi bawah maksimal 4 menu besar dengan ikon + label teks jelas.
-- **Ukuran & kontras:**
-  - Ukuran font tubuh minimal `16px–18px` (angka stok/nominal lebih besar dan tegas).
-  - Tinggi tombol minimal `48px–60px` dengan jarak antar-tombol yang aman agar tidak mudah salah pencet.
-  - Kontras warna tinggi dan bahasa Indonesia yang lugas, sopan, serta jelas.
-- **Konfirmasi & keamanan:**
-  - Minta konfirmasi sebelum menghapus data barang.
-  - Setiap perubahan stok wajib tercatat di `stock_movements` agar laporan mingguan dan bulanan akurat.
-  - Foto resi barang masuk bersifat **opsional** (`receipt_photo_url` boleh `null`) dan disimpan ke Supabase Storage bucket `receipts`.
+## Aturan Scanner & Tambah Barang
+- Scanner wajib mendukung kamera langsung (native `BarcodeDetector` bila tersedia + fallback `@zxing/browser` untuk iOS Safari/Chrome yang belum punya `BarcodeDetector` bawaan) SERTA **scan foto/gambar barcode dari kamera/galeri** bila kamera langsung terhambat.
+- Saat **Tambah Barang Baru**, pengguna dapat langsung **scan barcode** agar kode/barcode otomatis terisi.
+- Ukuran UI ramah lansia: kontainer lebih lega (`max-w-2xl`), teks besar (`17px–24px`), tombol tinggi (`52px–64px`), dan jarak antar kontrol yang jelas.

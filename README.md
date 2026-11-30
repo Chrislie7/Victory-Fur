@@ -1,20 +1,11 @@
-# Sistem Gudang Toko Furniture (Next.js + Supabase + Netlify + PWA)
+# Sistem Gudang Toko Furniture v2 (Next.js + Supabase + Netlify + PWA)
 
-## 1. Setup Supabase
-1. Buat proyek baru di [Supabase](https://supabase.com).
-2. Buka **SQL Editor** dan jalankan isi berkas `supabase/schema.sql`.
-3. Buka **Storage** -> buat bucket baru bernama **`receipts`** dan aktifkan **Public bucket**.
+## Pembaruan di v2
+- **Perbaikan Scanner Barcode:** Menambahkan fallback `@zxing/browser` (mendukung barcode 1D seperti Code 128, EAN-13, UPC-A, Code 39 serta QR code) ketika `BarcodeDetector` bawaan browser tidak tersedia (misalnya di iPhone/Safari atau beberapa browser mobile), ditambah fitur **Scan dari Foto/Galeri** serta **Tombol Mulai/Hentikan Kamera** agar lebih stabil.
+- **Scan Barcode Saat Tambah Barang:** Di halaman **Barang**, saat menekan **+ Tambah Barang Baru**, tersedia tombol **📷 Scan Barcode Kode Barang** untuk mengisi kode secara otomatis.
+- **UI Lebih Lega:** Lebar konten diperluas (`max-w-2xl`) dengan ruang napas, font besar, dan tombol sentuh yang nyaman untuk lansia.
 
-## 2. Jalankan Lokal
-1. Salin `.env.example` menjadi `.env.local` lalu isi nilai URL dan API key Supabase.
-2. Jalankan:
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-## 3. Deploy ke Netlify
-1. Push folder proyek ini ke repository Git (GitHub / GitLab / Bitbucket).
-2. Di Netlify, pilih **Add new site -> Import an existing project**.
-3. Isi Environment Variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
-4. Klik **Deploy site**, lalu buka URL HTTPS Netlify di browser HP dan pilih **Tambahkan ke layar utama**.
+## Cara Menjalankan & Deploy
+1. Jalankan `supabase/schema.sql` di Supabase SQL Editor dan buat bucket Storage `receipts` (Public).
+2. Salin `.env.example` ke `.env.local`, isi kredensial Supabase, lalu jalankan `npm install` dan `npm run dev`.
+3. Untuk Netlify: isi Environment Variables Supabase di pengaturan situs Netlify lalu deploy.

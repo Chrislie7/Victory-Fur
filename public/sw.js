@@ -1,4 +1,4 @@
-const CACHE_NAME = "gudang-furniture-v1";
+const CACHE_NAME = "gudang-furniture-v2";
 const STATIC_ASSETS = ["/", "/scan", "/barang", "/laporan", "/manifest.json"];
 
 self.addEventListener("install", (event) => {

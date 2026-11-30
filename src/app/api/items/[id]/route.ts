@@ -92,6 +92,7 @@ export async function PATCH(
   }
 
   const body = await req.json();
+  const sku_or_code = String(body.sku_or_code ?? existing.sku_or_code).trim();
   const name = String(body.name ?? existing.name).trim();
   const category = String(body.category ?? existing.category).trim();
   const min_stock_alert = Math.max(
@@ -104,6 +105,7 @@ export async function PATCH(
   const { data: updatedItem, error } = await supabase
     .from("items")
     .update({
+      sku_or_code,
       name,
       category,
       min_stock_alert,

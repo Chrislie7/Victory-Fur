@@ -27,8 +27,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-stone-100 text-lg text-slate-900 antialiased">
-        <main className="mx-auto min-h-screen max-w-md px-4 pb-28 pt-5">
+      <body className="min-h-screen bg-stone-100 text-[17px] text-slate-900 antialiased">
+        <main className="mx-auto min-h-screen max-w-2xl px-4 pb-32 pt-6 sm:px-6">
           {children}
         </main>
         <BottomNav />
